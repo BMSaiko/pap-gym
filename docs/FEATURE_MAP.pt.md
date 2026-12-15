@@ -117,5 +117,7 @@ Regra de ouro para mudanças: tocar numa view afeta só essa entidade; tocar em 
 | 6 | Login + perfis (admin/recepcionista) | transversal | M |
 | 7 | Ativar tabelas órfãs: músculos por exercício na ficha do exercício | 2.5 | M |
 | 8 | Testes (repositório de dados testável após a fase 5) + CI | transversal | L |
+| 9 | Build reproduzível: referência NuGet restaurável, README 4.8, falha explícita de `GYM_DB_PASSWORD` | transversal | S |
+| 10 | Validação de formulários + logging em ficheiro | transversal | S |
 
 Critério de conclusão de cada fase: a app compila e arranca contra um MySQL limpo criado pelo `schema.sql`, e as funcionalidades ⚠️ da fase passam a ✅.

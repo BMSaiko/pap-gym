@@ -117,5 +117,7 @@ Golden rule for changes: touching a view affects only that entity; touching `BD.
 | 6 | Login + roles (admin/receptionist) | cross-cutting | M |
 | 7 | Activate orphan tables: muscles per exercise on the exercise form | 2.5 | M |
 | 8 | Tests (data repository testable after phase 5) + CI | cross-cutting | L |
+| 9 | Reproducible build: restorable NuGet reference, README 4.8, explicit `GYM_DB_PASSWORD` failure | cross-cutting | S |
+| 10 | Form validation + file logging | cross-cutting | S |
 
 Done criterion per phase: the app compiles and starts against a clean MySQL created from `schema.sql`, and the phase's ⚠️ features become ✅.
