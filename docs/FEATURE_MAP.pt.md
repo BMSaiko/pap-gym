@@ -78,7 +78,7 @@ pap-gym/
 | Validação de formulários | ❌ ausente | Campos vazios chegam à BD |
 | Transações | ❌ ausente | Múltiplos `ExecuteNonQuery` sem rollback |
 | Logging | ❌ ausente | Só `MessageBox` |
-| Testes / CI | ❌ ausente | Sem projeto de testes |
+| Testes / CI | ⚠️ parcial | O CI constrói a imagem Linux; sem projeto de testes |
 | Schema reproduzível | ❌ ausente | Sem `schema.sql`; reconstruído em `SETUP.pt.md` |
 
 ## 3. Mapa de funcionalidades (site)

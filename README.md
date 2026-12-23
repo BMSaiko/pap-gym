@@ -33,9 +33,19 @@
 |---|---|
 | `spump/` | WPF solution (Visual Studio) |
 | `site/` | Promotional website |
+| `linux/` | Docker setup to run the app on Linux |
 | `img/` | Screenshots, DB diagrams, attachments |
 
 ## Running
+
+### Linux (Docker)
+```sh
+docker compose -f linux/compose.yaml up --build
+```
+
+Runs the real app under Wine with a MySQL database full of fictional data. Details in [Setup](docs/SETUP.md#linux-docker).
+
+### Windows
 1. Create a MySQL database `gym` on `localhost` (schema in the attachments).
 2. Open `spump/spump.sln` in Visual Studio, restore NuGet packages and run.
 3. The password is read from the `GYM_DB_PASSWORD` environment variable (`spump/spump/BD.cs`).

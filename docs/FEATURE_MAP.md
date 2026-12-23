@@ -78,7 +78,7 @@ Shared ⚠️: SQL built by concatenation (injection), one connection per screen
 | Form validation | ❌ missing | Empty fields reach the database |
 | Transactions | ❌ missing | Multiple `ExecuteNonQuery` calls without rollback |
 | Logging | ❌ missing | Only `MessageBox` |
-| Tests / CI | ❌ missing | No test project |
+| Tests / CI | ⚠️ partial | CI builds the Linux image; no test project |
 | Reproducible schema | ❌ missing | No `schema.sql`; reconstructed in `SETUP.md` |
 
 ## 3. Feature map (site)
