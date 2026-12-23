@@ -76,7 +76,7 @@ All commands are `not tested`.
 
 ## Tests
 
-None (no test project, no CI).
+No test project. CI builds the Linux image and loads the database (`.github/workflows/ci.yml`).
 
 ## Troubleshooting
 

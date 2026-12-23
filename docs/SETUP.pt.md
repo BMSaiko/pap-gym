@@ -76,7 +76,7 @@ Todos os comandos são `não testado`.
 
 ## Testes
 
-Nenhum (sem projeto de testes, sem CI).
+Sem projeto de testes. O CI constrói a imagem Linux e carrega a base de dados (`.github/workflows/ci.yml`).
 
 ## Resolução de problemas
 
