@@ -19,6 +19,7 @@ docker compose -f linux/compose.yaml up --build
 
 - The app closes with the red `x`; stop the database and delete its data with `docker compose -f linux/compose.yaml down --volumes`.
 - If no window appears, the X server is refusing the container: the app runs as user id 1000, so allow it with `xhost +si:localuser:$(id -un 1000)`.
+- If the build cannot download packages because containers have no internet access, build with `BUILD_NETWORK=host docker compose -f linux/compose.yaml up --build`.
 - MySQL has no password here and is not published to the host.
 
 ## Windows prerequisites

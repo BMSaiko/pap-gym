@@ -115,4 +115,4 @@ Observações:
 | 6 | O README diz .NET Framework 4.7.2; o projeto tem como alvo o 4.8 (`spump.csproj`, `App.config`). | `README.md` |
 | 7 | O formulário de registo do website não tem `action` nem script: submetê-lo não faz nada. | `site/Register.html` |
 | 8 | Cada ecrã abre a sua própria ligação e reporta erros só com uma caixa de mensagem (sem log, sem nova tentativa). | `MVM/View/*.cs` |
-| 9 | Sem testes, sem CI. | raiz do repositório |
+| 9 | Sem testes; o CI só constrói a imagem Linux e carrega a base de dados. | raiz do repositório |

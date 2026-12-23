@@ -115,4 +115,4 @@ Observations:
 | 6 | The README says .NET Framework 4.7.2; the project targets 4.8 (`spump.csproj`, `App.config`). | `README.md` |
 | 7 | The registration form on the website has no `action` or script: submitting it does nothing. | `site/Register.html` |
 | 8 | Each screen opens its own connection and reports errors only with a message box (no logging, no retry). | `MVM/View/*.cs` |
-| 9 | No tests, no CI. | repository root |
+| 9 | No tests; CI only builds the Linux image and loads the database. | repository root |

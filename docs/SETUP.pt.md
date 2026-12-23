@@ -19,6 +19,7 @@ docker compose -f linux/compose.yaml up --build
 
 - A app fecha no `x` vermelho; para parar a base de dados e apagar os dados: `docker compose -f linux/compose.yaml down --volumes`.
 - Se não aparecer janela, o servidor X está a recusar o contentor: a app corre com o utilizador 1000, por isso autoriza-o com `xhost +si:localuser:$(id -un 1000)`.
+- Se a construção não conseguir descarregar pacotes porque os contentores não têm internet, usa `BUILD_NETWORK=host docker compose -f linux/compose.yaml up --build`.
 - O MySQL não tem password aqui e não é exposto ao host.
 
 ## Pré-requisitos em Windows
