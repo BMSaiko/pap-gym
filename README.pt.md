@@ -9,7 +9,13 @@
 | **Contexto** | Curso profissional (PAP) — projeto final |
 | **Ano** | 2021/22 |
 | **Equipa** | Projeto final (PAP), 12.º ano |
-| **Stack** | C# · .NET Framework 4.7.2 · WPF/XAML (MVVM) · MySQL · HTML · CSS |
+| **Stack** | C# · .NET Framework 4.8 · WPF/XAML (MVVM) · MySQL · HTML · CSS |
+
+![Ecrã inicial da aplicação](img/App/homePage.PNG)
+
+| Aulas de grupo | Plano de treino |
+|---|---|
+| ![Lista de aulas de grupo](img/App/aulasView.PNG) | ![Exercícios de um plano de treino](img/App/VerPlanos.PNG) |
 
 ## O que este projeto demonstra
 - Arquitetura de aplicação desktop com **MVVM** em WPF.

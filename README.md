@@ -9,7 +9,13 @@
 | **Context** | Vocational course (PAP) — final project |
 | **Year** | 2021/22 |
 | **Team** | Final project (PAP), 12th grade |
-| **Stack** | C# · .NET Framework 4.7.2 · WPF/XAML (MVVM) · MySQL · HTML · CSS |
+| **Stack** | C# · .NET Framework 4.8 · WPF/XAML (MVVM) · MySQL · HTML · CSS |
+
+![Home screen of the desktop app](img/App/homePage.PNG)
+
+| Group classes | Training plan |
+|---|---|
+| ![Group classes list](img/App/aulasView.PNG) | ![Exercises of a training plan](img/App/VerPlanos.PNG) |
 
 ## What this project shows
 - Desktop application architecture with **MVVM** on WPF.
