@@ -47,7 +47,7 @@
                         </LinearGradientBrush>
                     </Border.Background>
                     <Grid Margin="20,10,20,10">
-                        <TextBlock  VerticalAlignment="Center" Text="O Spump, é uma aplicação desenvolvida para facilitar e agilizar o atendimento&#x0a;dos clientes nos quais ferquentam os ginásios Spump.&#x0a;Este projeto foi realizado pelo Bruno Miguel da Silva, caso necessite de alguma&#x0a;informação ligue: 916277685 ou envie um email: 17337@aedas.edu.pt." FontSize="16" Foreground="White"/>
+                        <TextBlock  VerticalAlignment="Center" Text="O Spump, é uma aplicação desenvolvida para facilitar e agilizar o atendimento&#x0a;dos clientes nos quais ferquentam os ginásios Spump.&#x0a;Este projeto foi realizado pelo Bruno Miguel da Silva, caso necessite de alguma&#x0a;informação ligue: 910000000 ou envie um email: spump@example.com." FontSize="16" Foreground="White"/>
                     </Grid>
                 </Border>
             </StackPanel>

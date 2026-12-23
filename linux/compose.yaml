@@ -1,0 +1,28 @@
+name: spump
+
+services:
+  db:
+    image: mysql:8.4
+    command: ["--lower-case-table-names=1", "--character-set-server=utf8mb4"]
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysql", "--host=127.0.0.1", "--execute=SELECT 1 FROM gym.aulagrupo LIMIT 1"]
+      interval: 2s
+      retries: 60
+
+  app:
+    build:
+      context: ..
+      dockerfile: linux/Dockerfile
+      network: host
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix

@@ -1,8 +1,27 @@
 # Setup — PAP Gym (Spump)
 
-> Documentation added in 2026 (portfolio). Derived from the source code and project files. **No command below was run**: this machine has no Visual Studio, .NET Framework build tools or MySQL set up for the project (marked `not tested`). The repository has no SQL script, so the SQL in step 2 is **reconstructed** from the team's diagram (`img/BD/BD.PNG`) and from the `INSERT`/`SELECT` statements in the code. Portuguese version: [SETUP.pt.md](SETUP.pt.md).
+> Documentation added in 2026 (portfolio). Derived from the source code and project files. **No Windows command below was run**: this machine has no Visual Studio, .NET Framework build tools or MySQL set up for the project (marked `not tested`). The original project came without an SQL script, so the SQL in step 2 is **reconstructed** from the team's diagram (`img/BD/BD.PNG`) and from the `INSERT`/`SELECT` statements in the code. Portuguese version: [SETUP.pt.md](SETUP.pt.md).
 
-## Prerequisites
+## Linux (Docker)
+
+Tested on Arch Linux with Docker Compose, on 2026-12-23. Needs an X server (Xwayland works), about 5 GB of disk and an internet connection for the first build.
+
+```sh
+docker compose -f linux/compose.yaml up --build
+```
+
+| File | Purpose |
+|---|---|
+| `linux/compose.yaml` | Starts MySQL 8.4 and then the app, sharing the network so that `localhost` works |
+| `linux/Dockerfile` | Builds the app with the .NET 10 SDK and runs it under Wine |
+| `linux/spump.csproj` | Project file for .NET 10; the original `spump/spump/spump.csproj` (.NET Framework 4.8) is not changed |
+| `linux/seed.sql` | Schema and fictional clients, teachers and classes |
+
+- The app closes with the red `x`; stop the database and delete its data with `docker compose -f linux/compose.yaml down --volumes`.
+- If no window appears, the X server is refusing the container: the app runs as user id 1000, so allow it with `xhost +si:localuser:$(id -un 1000)`.
+- MySQL has no password here and is not published to the host.
+
+## Windows prerequisites
 
 | Item | Version | Source |
 |---|---|---|
@@ -20,7 +39,7 @@
 
 Server (`localhost`), database (`gym`) and user (`root`) are fixed in `BD.cs`. The variable is read when the process starts, so set it **before** opening Visual Studio.
 
-## Steps
+## Windows steps
 
 All commands are `not tested`.
 

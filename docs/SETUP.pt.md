@@ -1,8 +1,27 @@
 # Setup — PAP Gym (Spump)
 
-> Documentação adicionada em 2026 (portfolio). Derivada do código-fonte e dos ficheiros do projeto. **Nenhum comando abaixo foi corrido**: esta máquina não tem Visual Studio, ferramentas de build do .NET Framework nem MySQL preparados para o projeto (marcado `não testado`). O repositório não tem script SQL, por isso o SQL do passo 2 é **reconstruído** a partir do diagrama da equipa (`img/BD/BD.PNG`) e dos `INSERT`/`SELECT` do código. English version: [SETUP.md](SETUP.md).
+> Documentação adicionada em 2026 (portfolio). Derivada do código-fonte e dos ficheiros do projeto. **Nenhum comando de Windows abaixo foi corrido**: esta máquina não tem Visual Studio, ferramentas de build do .NET Framework nem MySQL preparados para o projeto (marcado `não testado`). O projeto original não trazia script SQL, por isso o SQL do passo 2 é **reconstruído** a partir do diagrama da equipa (`img/BD/BD.PNG`) e dos `INSERT`/`SELECT` do código. English version: [SETUP.md](SETUP.md).
 
-## Pré-requisitos
+## Linux (Docker)
+
+Testado em Arch Linux com Docker Compose, em 2026-12-23. Precisa de um servidor X (o Xwayland serve), cerca de 5 GB de disco e internet na primeira construção.
+
+```sh
+docker compose -f linux/compose.yaml up --build
+```
+
+| Ficheiro | Para que serve |
+|---|---|
+| `linux/compose.yaml` | Arranca o MySQL 8.4 e depois a app, com a rede partilhada para que `localhost` funcione |
+| `linux/Dockerfile` | Compila a app com o SDK .NET 10 e corre-a em Wine |
+| `linux/spump.csproj` | Ficheiro de projeto para .NET 10; o original `spump/spump/spump.csproj` (.NET Framework 4.8) não muda |
+| `linux/seed.sql` | Esquema e clientes, professores e aulas fictícios |
+
+- A app fecha no `x` vermelho; para parar a base de dados e apagar os dados: `docker compose -f linux/compose.yaml down --volumes`.
+- Se não aparecer janela, o servidor X está a recusar o contentor: a app corre com o utilizador 1000, por isso autoriza-o com `xhost +si:localuser:$(id -un 1000)`.
+- O MySQL não tem password aqui e não é exposto ao host.
+
+## Pré-requisitos em Windows
 
 | Item | Versão | Origem |
 |---|---|---|
@@ -20,7 +39,7 @@
 
 Servidor (`localhost`), base de dados (`gym`) e utilizador (`root`) estão fixos em `BD.cs`. A variável é lida quando o processo arranca, por isso define-a **antes** de abrir o Visual Studio.
 
-## Passos
+## Passos em Windows
 
 Todos os comandos são `não testado`.
 
